@@ -4,6 +4,8 @@ A luxury skincare and makeup storefront with a cinematic 3D hero, scroll-driven 
 
 > Velora Beauty is a fictional brand created as a portfolio project. Products, ratings and reviews are sample content, and checkout does not process orders or payments.
 
+**[View the live site](https://usman552.github.io/velora-beauty/)**
+
 ![Velora Beauty home page](docs/screenshots/home.png)
 
 ## Features
@@ -64,11 +66,12 @@ If Next.js stops with a security upgrade notice, the installed version has a pub
 
 ### Environment variables
 
-Both are optional. To use them, create a `.env.local` file in the project root.
+All are optional. To use them, create a `.env.local` file in the project root.
 
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public site address used in page metadata. Defaults to `http://localhost:3000`. |
+| `NEXT_PUBLIC_BASE_PATH` | Sub-path the site is served from, such as `/velora-beauty`. Leave unset when hosting at a domain root. |
 | `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` | URL that receives newsletter signups as a JSON `POST`. Without it, the form tells visitors their email was not saved. |
 
 ### Scripts
@@ -81,7 +84,9 @@ Both are optional. To use them, create a `.env.local` file in the project root.
 
 ## Deployment
 
-Run `npm run build:static` and upload the contents of `out/` to the root of any static web host. To preview the build locally:
+Every push to `main` builds the site and publishes it to GitHub Pages through [`deploy.yml`](.github/workflows/deploy.yml).
+
+To host it elsewhere, run `npm run build:static` and upload the contents of `out/` to the root of any static web host. To preview the build locally:
 
 ```bash
 npx serve out
